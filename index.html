@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JiraGen AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jira<span>Gen</span></h1>
+            <p>AI-Powered Jira Story Automation</p>
+        </header>
+
+        <section class="card">
+            <div class="grid">
+                <input type="text" id="jiraUrl" placeholder="Jira URL">
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="username" placeholder="Username">
+                <input type="password" id="apiKey" placeholder="Jira API Key">
+                <input type="text" id="storyId" placeholder="Story ID (e.g. PROJ-1)">
+                <input type="password" id="groqKey" placeholder="Groq API Key">
+            </div>
+            <button id="fetchBtn" class="primary-btn">Fetch Story</button>
+        </section>
+
+        <section id="storySection" class="card hidden">
+            <h2 id="storyTitle"></h2>
+            <p id="storyDesc"></p>
+            <div class="btns">
+                <button id="genManualBtn">Generate Manual Testcases</button>
+                <button id="genPlaywrightBtn">Generate Playwright Script</button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="card hidden">
+            <div class="header-row">
+                <h3>Results</h3>
+                <button id="downloadCsv">CSV</button>
+            </div>
+            <div id="manualResult" class="table-container hidden">
+                <table id="tcTable">
+                    <thead><tr><th>ID</th><th>Description</th><th>Steps</th><th>Expected</th><th>Actual</th><th>Status</th></tr></thead>
+                    <tbody id="tcBody"></tbody>
+                </table>
+            </div>
+            <pre id="codeResult" class="hidden"><code></code></pre>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
